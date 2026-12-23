@@ -1,10 +1,10 @@
 import { useRef } from 'react';
 import Hero from './sections/Hero';
-import Projects from './sections/Projects';
 import { darkTheme, lightTheme } from './globals';
+import WorkExperience from './sections/work_experience/WorkExperience';
 import useUpdateFavIcon from './hooks/useUpdateFavicon';
-import wolfLogoDarkImage from './assets/wolf_logo_dark.svg';
-import wolfLogoLightImage from './assets/wolf_logo_light.svg';
+import wolfLogoDarkImage from './assets/hero/wolf_logo_dark.svg';
+import wolfLogoLightImage from './assets/hero/wolf_logo_light.svg';
 import useFadeOutImageOnScroll from './hooks/useFadeOutImageOnScroll';
 import { CssBaseline, ThemeProvider, useMediaQuery } from '@mui/material';
 
@@ -25,7 +25,7 @@ function App() {
         imageWrapperRef={imageWrapperRef}
         logoImage={prefersDarkMode ? wolfLogoDarkImage : wolfLogoLightImage}
       />
-      <Projects />
+      <WorkExperience />
     </ThemeProvider>
   );
 }

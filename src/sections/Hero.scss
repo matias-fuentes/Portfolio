@@ -1,7 +1,8 @@
 .heroWrapper {
   display: flex;
-  min-height: 100vh;
+  min-height: 100svh;
   position: relative;
+  padding: 0rem 1rem;
   flex-direction: column;
   justify-content: space-around;
 }
@@ -41,7 +42,7 @@
 .hero {
   flex: 1;
   display: flex;
-  margin-bottom: 7rem;
+  margin-bottom: 2rem;
   flex-direction: column;
   justify-content: flex-end;
 }
@@ -85,9 +86,9 @@
 }
 
 .heroImageWrapper {
-  right: 0;
   top: 4rem;
-  height: 80%;
+  right: 1rem;
+  height: 90%;
   transition: opacity 0.05s linear;
   will-change: opacity; // Informs browser to optimize GPU rendering
 
@@ -108,7 +109,7 @@
   }
 
   .hero {
-    margin-bottom: 8rem;
+    margin-bottom: 3rem;
   }
 
   .heroContent > h1 {
@@ -125,7 +126,7 @@
 }
 
 /* Exceptionally small windows, wide windows with an unusually small height, square-like small windows,
-as well as any PC, laptop, or big enough tablet that has a window height of 824px or less.
+as well as any PC, laptop, or big enough tablet that has a window height of 720px or less.
 
 This specific set of media queries are put in place to ensure that the hero section is responsive and looks good on a
 wide variety of small window sizes on devices with relatively big screens (i.e., screens that *generally* (not always)
@@ -135,7 +136,7 @@ density of Pixels Per Inch, such as mobile phones.
 "Relatively big screens" refers to any screen that has ≈13-14 inches or more, with a screen resolution of ≈1920x1080 or
 more (do not confuse screen resolution with window size). */
 @media ((width <= 576px)
- and (height <= 576px)) or ((width <= 896px)
+ and (height <= 512px)) or ((width <= 896px)
  and (height <= 448px)) or ((width <= 768px)
  and (height <= 768px) and (min-aspect-ratio: 3/4) and (max-aspect-ratio: 4/3)) or (max-resolution: 1.75dppx) or ((height <= 720px) 
  and (hover: hover) and (pointer: fine) and (max-resolution: 2.5dppx)) {
@@ -144,7 +145,7 @@ more (do not confuse screen resolution with window size). */
   }
 
   .hero {
-    margin-bottom: 6rem;
+    margin-bottom: 2rem;
   }
 
   .heroImageWrapper {
@@ -167,7 +168,7 @@ more (do not confuse screen resolution with window size). */
 }
 
 // Hides hero content description because of lack of space,
-// unless the height is larger than 896px (see media query from above).
+// unless the height is larger than 896px (see media query from below).
 @media (width >= 640px) and (height <= 896px) {
   .heroWrapper {
     min-height: 45rem;
@@ -201,18 +202,13 @@ more (do not confuse screen resolution with window size). */
     &__image {
       width: 100%;
       height: 320px;
-      fill: #f9f9f9;
-
-      &--dark {
-        fill: #101010;
-      }
+      fill: var(--subtle-secondary-bg);
     }
   }
 
   .heroImageWrapper {
-    right: 0;
     top: 5rem;
-    height: 90%;
+    right: 1rem;
     transform: none;
   }
 }
@@ -227,6 +223,10 @@ more (do not confuse screen resolution with window size). */
 
 // Old desktop screens and low-end laptops.
 @media (width >= 1024px) {
+  .heroWrapper {
+    padding: 0rem 3rem;
+  }
+
   .header {
     height: 8rem;
 

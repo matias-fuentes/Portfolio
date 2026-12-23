@@ -3,17 +3,47 @@ html {
 }
 
 #root {
-  padding: 1.5rem 1rem;
+  padding: 1.5rem 0rem;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  --secondary-bg: rgb(239, 239, 239);
+  --subtle-secondary-bg: rgb(247, 247, 247);
   font-family:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
     'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+
+  /* There are some elements that are deliberately wider than the viewport (e.g. nextronPresentation's
+  class that has a width of 120vw so the video bleeds off-screen). We clip that overflow at the root
+  so it cannot widen the document. A document wider than the viewport is what makes most browsers render
+  the whole page zoomed out after rotating landscape -> portrait. */
+  overflow-x: hidden; // Fallback for browsers without overflow: clip;.
+  overflow-x: clip;
 }
 
 code {
   font-family:
     source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* stacked-alpha-video is a custom HTML element that allows for the display of stacked alpha videos,
+which are videos with an alpha channel that can be used for transparency effects.
+
+They are a great way to render videos with transparent backgrounds with a very small file size.
+Stacked alpha videos tend to be around 50-85% smaller in size compared to native transparent web video formats.
+For more info about stacked alpha videos, see: https://jakearchibald.com/2024/video-with-transparency/ */
+stacked-alpha-video {
+  display: inline-block;
+}
+
+stacked-alpha-video video {
+  display: none; // Recommended to prevent the raw stacked video from flashing before JS initializes.
+}
+
+@media (prefers-color-scheme: dark) {
+  #root {
+    --secondary-bg: rgb(32, 32, 32);
+    --subtle-secondary-bg: rgb(16, 16, 16);
+  }
 }
 
 @keyframes slideUpFade {
@@ -51,9 +81,13 @@ code {
   color: rgb(135, 138, 143);
 }
 
+.pos-relative {
+  position: relative;
+}
+
 // Desktop.
 @media (width >= 1024px) {
   #root {
-    padding: 2rem 3rem;
+    padding: 2rem 0rem;
   }
 }

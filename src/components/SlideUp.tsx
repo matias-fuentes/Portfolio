@@ -30,7 +30,7 @@ const SlideUp = ({ children, className = '', delay }: SlideUpProps) => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          observer.unobserve(entry.target);
+          observer.disconnect();
         }
       },
       { threshold: 0.1 },

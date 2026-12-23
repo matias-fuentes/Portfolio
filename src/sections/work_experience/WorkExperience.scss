@@ -1,0 +1,293 @@
+.workExperience {
+  min-height: 100vh;
+  padding: 1rem;
+  padding-bottom: 0rem;
+
+  &__title {
+    margin-top: 0;
+    font-size: 2rem;
+    text-align: center;
+  }
+}
+
+.workExpNextronContainer > .workExpNextronDescription {
+  display: none;
+}
+
+.workExpNextronSubContainer {
+  width: 100%;
+  container-type: inline-size;
+
+  &__title {
+    white-space: nowrap;
+    font-size: clamp(
+      1rem,
+      5cqi,
+      1.75rem
+    ); // Fallback before the useFitText() hook runs.
+  }
+
+  &__logo {
+    width: 300px;
+  }
+
+  &__details {
+    display: flex;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    background-color: var(--secondary-bg);
+  }
+
+  &__location,
+  &__duration,
+  &__durationCompact {
+    gap: 0.5rem;
+    display: flex;
+    text-wrap: balance;
+    flex-direction: column;
+  }
+
+  &__location {
+    flex: 1;
+
+    & > p {
+      margin: 0;
+
+      & > span {
+        display: none;
+      }
+    }
+  }
+
+  &__duration {
+    display: none;
+  }
+
+  &__durationCompact {
+    flex: 1;
+    display: flex;
+  }
+}
+
+// In flow until the desktop layout, where it becomes a full-size, invisible
+// overlay that only exists to be a size query container for the video.
+.nextronPresentationLayer {
+  display: contents;
+}
+
+.nextronPresentation {
+  /* Keep top 75% fully visible, fade out over the bottom 25% */
+  width: 120vw;
+  transform: translateX(-14vw);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 75%,
+    transparent 95%
+  );
+  mask-image: linear-gradient(to bottom, black 0%, black 75%, transparent 95%);
+
+  > stacked-alpha-video {
+    width: 100%;
+    display: block;
+  }
+}
+
+// Large, high-end phones / small, medium-range tablets.
+@media (width >= 640px) {
+  .workExpNextronSubContainer {
+    &__title {
+      margin: 0.5rem 0;
+    }
+
+    &__content {
+      gap: 1rem;
+      display: flex;
+    }
+
+    &__details {
+      flex: 1;
+      flex-direction: column;
+    }
+
+    &__location,
+    &__durationCompact {
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+
+  .workExpNextronDescription {
+    flex: 2;
+    margin: 0.5rem 0;
+  }
+
+  .nextronPresentation {
+    width: 100vw;
+    transform: translateX(-2vw);
+  }
+}
+
+@media (width >= 768px) {
+  .workExpNextronSubContainer {
+    container-type: normal;
+
+    &__location,
+    &__durationCompact {
+      flex-direction: row;
+    }
+  }
+}
+
+// Old desktop screens and low-end laptops.
+@media (width >= 1024px) {
+  .workExperience {
+    display: flex;
+    padding: 3rem;
+    align-items: center;
+    padding-bottom: 0rem;
+    flex-direction: column;
+
+    &__title {
+      margin-top: 26.56px;
+    }
+  }
+
+  .workExpContainer {
+    display: flex;
+    min-height: 32rem;
+    position: relative;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .workExpNextronContainer {
+    gap: 1rem;
+    display: flex;
+
+    & > .workExpNextronDescription {
+      display: block;
+      align-content: center;
+    }
+  }
+
+  .workExpNextronSubContainer {
+    width: 50%;
+    max-width: 32rem;
+
+    &__logo {
+      width: 400px;
+    }
+
+    &__title {
+      font-size: 1.5rem;
+      white-space: normal;
+    }
+
+    &__content {
+      gap: 0.5rem;
+      flex-direction: column;
+
+      & > .workExpNextronDescription {
+        display: none;
+      }
+    }
+
+    &__details {
+      gap: 2rem;
+      padding: 0;
+      background: none;
+      flex-direction: row;
+    }
+
+    &__location,
+    &__duration,
+    &__durationCompact {
+      flex: none;
+      align-items: center;
+      flex-direction: row;
+    }
+
+    &__location > p > span {
+      display: inline;
+    }
+
+    &__duration {
+      display: none;
+    }
+
+    &__durationCompact {
+      display: flex;
+    }
+  }
+
+  .nextronPresentation {
+    width: 75%;
+  }
+}
+
+// Laptops.
+@media (width >= 1280px) {
+  .workExpContainer {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .workExpNextronContainer > .workExpNextronDescription {
+    display: none;
+  }
+
+  .workExpNextronSubContainer {
+    max-width: none;
+
+    &__title {
+      font-size: 2rem;
+    }
+
+    &__content > .workExpNextronDescription {
+      display: block;
+    }
+
+    &__duration {
+      display: flex;
+    }
+
+    &__durationCompact {
+      display: none;
+    }
+  }
+
+  .nextronPresentationLayer {
+    // inset: 0 gives this element a definite size,
+    // so size containment cannot affect the layout of .workExpContainer.
+    inset: 0;
+    display: block;
+    position: absolute;
+    container-type: size;
+  }
+
+  .nextronPresentation {
+    top: 50%;
+    right: 0;
+    // Grow with the available width (55% of the parent), but never taller than
+    // the parent: the max width that keeps a 16:9 video inside is the parent
+    // height * (16 / 9). 1cqi = 1% of the overlay's width, 1cqb = 1% of its
+    // height (which matches .workExpContainer).
+    width: 55%; // Fallback before container query units.
+    width: min(55cqi, calc(100cqb * 16 / 9));
+    position: absolute;
+    transform: translateY(-50%);
+  }
+}
+
+@media (width >= 1536px) {
+  .workExpNextronSubContainer {
+    width: 40%;
+  }
+
+  .nextronPresentation {
+    width: 66.6%; // Fallback before container query units.
+    width: min(66.6cqi, calc(100cqb * 16 / 9));
+  }
+}

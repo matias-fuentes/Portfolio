@@ -1,10 +1,12 @@
 import './Hero.scss';
-import SlideUp from '../SlideUp';
 import { RefObject } from 'react';
-import { indigo } from '@mui/material/colors';
-import heroImage from '../assets/hero_image.webp';
-import HeroBgImage from '../assets/hero_bg.svg?react';
-import { styled, Button, ButtonProps, useTheme } from '@mui/material';
+import {
+  PrimaryButton,
+  SecondaryButton,
+} from '../components/MUICustomComponents';
+import SlideUp from '../components/SlideUp';
+import heroImage from '../assets/hero/hero_image.webp';
+import HeroBgImage from '../assets/hero/hero_bg.svg?react';
 
 interface HeroProps {
   logoImage: string;
@@ -12,23 +14,7 @@ interface HeroProps {
   imageWrapperRef: RefObject<HTMLDivElement | null>;
 }
 
-const PrimaryButton = styled(Button)<ButtonProps>(({ theme }) => ({
-  borderRadius: 32,
-  padding: '0.75rem 1.5rem',
-  backgroundColor: indigo[900],
-  color: theme.palette.getContrastText(indigo[900]),
-  '&:hover': {
-    backgroundColor: indigo[800],
-  },
-}));
-
-const SecondaryButton = styled(Button)<ButtonProps>(() => ({
-  padding: '0.75rem 1.75rem',
-}));
-
 const Hero = ({ logoImage, heroRef, imageWrapperRef }: HeroProps) => {
-  const theme = useTheme();
-
   const handleLogoClick = () => {
     window.location.reload();
   };
@@ -68,7 +54,9 @@ const Hero = ({ logoImage, heroRef, imageWrapperRef }: HeroProps) => {
           </SlideUp>
           <div className="heroBtnContainer">
             <SlideUp delay={2}>
-              <PrimaryButton href="#projects">View my work</PrimaryButton>
+              <PrimaryButton href="#work-experience">
+                View my work
+              </PrimaryButton>
             </SlideUp>
             <SlideUp delay={3}>
               <SecondaryButton href="#about-me">More about me</SecondaryButton>
@@ -78,9 +66,7 @@ const Hero = ({ logoImage, heroRef, imageWrapperRef }: HeroProps) => {
       </div>
       <div className="heroBgImageWrapper">
         <SlideUp>
-          <HeroBgImage
-            className={`heroBgImageWrapper__image ${theme.palette.mode === 'dark' ? 'heroBgImageWrapper__image--dark' : ''}`}
-          />
+          <HeroBgImage className="heroBgImageWrapper__image" />
         </SlideUp>
       </div>
       <div ref={imageWrapperRef} className="heroImageWrapper">
